@@ -1,0 +1,17 @@
+.DS_Store
+.env
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Local course handout
+/Projects2026.pdf
+
+# Local imaging data and generated outputs
+/data/
+/outputs/
+*.nii
+*.nii.gz
+*.tck
+*.trk
