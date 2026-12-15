@@ -1,24 +1,42 @@
-# Explainable Graph Attention Networks for Preterm Birth Classification Using Neonatal Diffusion MRI
+# Preterm birth classification from neonatal diffusion MRI
 
 Project 3 for *Machine Learning applied to Neuroimaging and Neuroscience*.
 
-**Research question.** Can a graph attention network (GAT) distinguish preterm-born from term-born infants using neonatal structural connectomes, and which regions or connections contribute consistently to its predictions?
+We want to see whether a graph attention network (GAT) can distinguish infants born preterm from infants born at term using their structural brain connections. We also want to see which connections the model uses to make a prediction.
 
-## Run the starter demo
+## Data
 
-From the repository root with Python 3 installed, run
+We used the neonatal dHCP connectomes shared by Mousley et al. Each scan gives us a symmetric matrix of streamline counts between 90 brain regions. The main release has 630 distinct matrices with one scan per infant. We also checked the matched download and found only 9 distinct matrices across its 120 term-born rows. We used the main release for the baseline to keep identical matrices out of different folds. [Paper](https://doi.org/10.1038/s41467-024-55178-x) · [Data](https://osf.io/ng43c/)
+
+We labeled births before 37 weeks as preterm. We kept scans taken at a postmenstrual age of at least 37 weeks, which left 40 preterm-born and 447 term-born infants. The median scan ages were 39.64 and 41.14 weeks, respectively. [Study methods](https://www.nature.com/articles/s41467-024-55178-x.pdf#page=11)
+
+## Baseline results
+
+We compared three models on the same five stratified folds. For the connectome model, we used `log(1 + count)` for each of the 4,005 pairs of regions in the upper triangle of the matrix. Both logistic regressions used balanced class weights and scaled their inputs using the training fold.
+
+| Model | ROC-AUC | Balanced accuracy | Preterm sensitivity |
+| --- | ---: | ---: | ---: |
+| Majority class | 0.500 | 0.500 | 0.000 |
+| Logistic regression on scan age | 0.632 | 0.600 | 0.575 |
+| Logistic regression on connectome edges | 0.807 | 0.535 | 0.075 |
+
+The table gives the mean over five folds. At the 0.5 cutoff, the connectome model detected 3 of 40 preterm infants. The scan-age baseline and the plot show why we still need to account for age at scan when comparing models.
+
+![Example 90-region connectome and scan-age distributions by birth group](docs/figures/pilot-connectomes.png)
+
+## Run the pilot
+
+We ran the pilot on Python 3.11 and 3.13. From the repository directory, run
 
 ```bash
-python3 scripts/connectome_demo.py
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python scripts/run_pilot.py --download --audit-matched
 ```
 
-The demo turns a synthetic streamline-count matrix into a graph for one example infant. The four nodes have regional mean fractional anisotropy (FA) as a feature. The three edges carry streamline counts as weights. In the planned experiment, the birth group labels the entire graph.
+The script downloads the matrices and age metadata from OSF into `data/mousley/`. It saves the figure, one graph's edge list and the model scores in `outputs/pilot/`. You can drop `--download` for later runs with the same files.
 
-## Proposed experiment
+## Next steps
 
-1. **Cohort.** Use neonatal diffusion MRI and metadata from the Developing Human Connectome Project (dHCP). Define preterm birth as birth before 37 completed weeks. Reserve gestational age at birth for label construction and use postmenstrual age at scan to select comparable scans across groups. [dHCP data layout](https://biomedia.github.io/dHCP-release-notes/structure.html) · [WHO definition](https://www.who.int/news-room/fact-sheets/detail/preterm-birth)
-2. **Connectomes.** Start by building one region-level connectome from available diffusion derivatives, using a neonatal parcellation. Check alignment and quality before extracting FA, mean diffusivity, axial diffusivity and radial diffusivity and assembling tractography-derived edges. [dHCP diffusion pipeline](https://pmc.ncbi.nlm.nih.gov/articles/PMC6299258/)
-3. **Models and evaluation.** Compare regularized logistic regression on diffusion features with a graph convolutional network and a GAT using the same subject-level folds. Include an age-at-scan and sex baseline to assess how much those covariates predict on their own. Report ROC-AUC, balanced accuracy, sensitivity, specificity and F1.
-4. **Explanations.** Compare GAT attention with an explainer or edge ablation. Assess whether important connections recur across folds and visualize them on a neonatal anatomical reference.
-
-The [first consultation notes](docs/first-consultation.md) cover the data access route, pilot milestones and questions for the instructor.
+We plan to check how the results change when the groups have more similar scan ages. Then we can compare the baseline, a graph convolutional network and a GAT on the same splits. To understand the GAT's predictions, we want to see what happens to its scores when we remove connections with high attention.
