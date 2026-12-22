@@ -1,0 +1,12 @@
+[project]
+name = "mlneuro-preterm-classification"
+version = "0.1.0"
+description = "Preterm birth classification from neonatal diffusion MRI"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "matplotlib>=3.10,<4",
+    "numpy>=1.26,<3",
+    "scikit-learn>=1.4,<2",
+    "scipy>=1.11,<2",
+]

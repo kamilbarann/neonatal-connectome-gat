@@ -26,13 +26,11 @@ The table gives the mean over five folds. At the 0.5 cutoff, the connectome mode
 
 ## Run the pilot
 
-We ran the pilot on Python 3.11 and 3.13. From the repository directory, run
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/), then run these commands from the repository directory. The project defaults to Python 3.13 and also supports Python 3.11.
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-python scripts/run_pilot.py --download --audit-matched
+uv sync --locked
+uv run --locked python scripts/run_pilot.py --download --audit-matched
 ```
 
 The script downloads the matrices and age metadata from OSF into `data/mousley/`. It saves the figure, one graph's edge list and the model scores in `outputs/pilot/`. You can drop `--download` for later runs with the same files.
