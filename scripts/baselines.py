@@ -30,21 +30,17 @@ def evaluate_baselines(edge_features, scan_age, labels):
         "Specificity": make_scorer(recall_score, pos_label=0),
         "F1": "f1",
     }
+    logistic_regression = make_pipeline(
+        StandardScaler(), LogisticRegression(class_weight="balanced", max_iter=1000)
+    )
     models = [
         ("Dummy (class prior)", DummyClassifier(strategy="prior"), scan_age),
+        ("Logistic regression (scan age)", logistic_regression, scan_age),
+        ("Logistic regression (connectome edges)", logistic_regression, edge_features),
         (
-            "Logistic regression (scan age)",
-            make_pipeline(
-                StandardScaler(), LogisticRegression(class_weight="balanced", max_iter=1000)
-            ),
-            scan_age,
-        ),
-        (
-            "Logistic regression (connectome edges)",
-            make_pipeline(
-                StandardScaler(), LogisticRegression(class_weight="balanced", max_iter=1000)
-            ),
-            edge_features,
+            "Logistic regression (connectome edges and scan age)",
+            logistic_regression,
+            np.column_stack((edge_features, scan_age)),
         ),
     ]
 

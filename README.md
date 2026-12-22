@@ -12,15 +12,16 @@ We labeled births before 37 weeks as preterm. We kept scans taken at a postmenst
 
 ## Baseline results
 
-We compared three models on the same five stratified folds. For the connectome model, we used `log(1 + count)` for each of the 4,005 pairs of regions in the upper triangle of the matrix. Both logistic regressions used balanced class weights and scaled their inputs using the training fold.
+We compared four models on the same five stratified folds. For both models that used connectome edges, we used `log(1 + count)` for each of the 4,005 pairs of regions in the upper triangle of the matrix. All three logistic regressions used balanced class weights and scaled their inputs using the training fold.
 
 | Model | ROC-AUC | Balanced accuracy | Preterm sensitivity |
 | --- | ---: | ---: | ---: |
 | Majority class | 0.500 | 0.500 | 0.000 |
 | Logistic regression on scan age | 0.632 | 0.600 | 0.575 |
 | Logistic regression on connectome edges | 0.807 | 0.535 | 0.075 |
+| Logistic regression on connectome edges and scan age | 0.809 | 0.535 | 0.075 |
 
-The table gives the mean over five folds. At the 0.5 cutoff, the connectome model detected 3 of 40 preterm infants. The scan-age baseline and the plot show why we still need to account for age at scan when comparing models.
+The table gives the mean over five folds. Adding scan age to the connectome model changed mean ROC-AUC from 0.807 to 0.809. At the 0.5 cutoff, each connectome model detected 3 of 40 preterm infants. The scan-age baseline and the plot show why we still need to check model performance among infants scanned at comparable ages.
 
 ![Example 90-region connectome and scan-age distributions by birth group](docs/figures/pilot-connectomes.png)
 
@@ -33,8 +34,8 @@ uv sync --locked
 uv run --locked python scripts/run_pilot.py --download --audit-matched
 ```
 
-The script downloads the matrices and age metadata from OSF into `data/mousley/`. It saves the figure, one graph's edge list and the model scores in `outputs/pilot/`. You can drop `--download` for later runs with the same files.
+The script downloads the matrices and age metadata from OSF into `data/mousley/`. It saves the figure, one graph's edge list and `baseline_scores.csv` in `outputs/pilot/`. You can drop `--download` for later runs with the same files.
 
 ## Next steps
 
-We plan to check how the results change when the groups have more similar scan ages. Then we can compare the baseline, a graph convolutional network and a GAT on the same splits. To understand the GAT's predictions, we want to see what happens to its scores when we remove connections with high attention.
+We plan to check how the results change when the groups have more similar scan ages. Then we can compare a graph convolutional network and a GAT with these baselines on the same splits. To understand the GAT's predictions, we want to see what happens to its scores when we remove connections with high attention.
