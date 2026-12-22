@@ -1,0 +1,50 @@
+id	name
+1	Left hippocampus
+2	Right hippocampus
+3	Left amygdala
+4	Right amygdala
+5	Left medial anterior temporal lobe
+6	Right medial anterior temporal lobe
+7	Left lateral anterior temporal lobe
+8	Right lateral anterior temporal lobe
+9	Left anterior parahippocampal and ambient gyri
+10	Right anterior parahippocampal and ambient gyri
+11	Left middle superior temporal gyrus
+12	Right middle superior temporal gyrus
+13	Left anterior medial and inferior temporal gyri
+14	Right anterior medial and inferior temporal gyri
+15	Left anterior fusiform and lateral occipitotemporal gyri
+16	Right anterior fusiform and lateral occipitotemporal gyri
+17	Left cerebellum
+18	Right cerebellum
+19	Brainstem
+20	Right insula
+21	Left insula
+22	Right occipital lobe
+23	Left occipital lobe
+24	Right posterior parahippocampal and ambient gyri
+25	Left posterior parahippocampal and ambient gyri
+26	Right posterior fusiform and lateral occipitotemporal gyri
+27	Left posterior fusiform and lateral occipitotemporal gyri
+28	Right posterior medial and inferior temporal gyri
+29	Left posterior medial and inferior temporal gyri
+30	Right posterior superior temporal gyrus
+31	Left posterior superior temporal gyrus
+32	Right anterior cingulate gyrus
+33	Left anterior cingulate gyrus
+34	Right posterior cingulate gyrus
+35	Left posterior cingulate gyrus
+36	Right frontal lobe
+37	Left frontal lobe
+38	Right parietal lobe
+39	Left parietal lobe
+40	Right caudate nucleus
+41	Left caudate nucleus
+42	Right thalamus (high T2 signal)
+43	Left thalamus (high T2 signal)
+44	Right subthalamic nucleus
+45	Left subthalamic nucleus
+46	Right lentiform nucleus
+47	Left lentiform nucleus
+86	Right thalamus (low T2 signal)
+87	Left thalamus (low T2 signal)
